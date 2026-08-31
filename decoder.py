@@ -1,25 +1,23 @@
-def binary_to_text(binary_data):
-    text = ""
+def binary_to_text(binary_data, codes):
+    if not binary_data or not codes:
+        return ""
 
-    # Process the binary data 8 bits at a time
-    for i in range(0, len(binary_data), 8):
-        byte = binary_data[i:i + 8]
+    # Reverse the Shannon-Fano code table
+    reverse_codes = {}
 
-        # Convert the 8-bit binary value to decimal
-        ascii_value = int(byte, 2)
+    for char, code in codes.items():
+        reverse_codes[code] = char
 
-        # Convert the ASCII value to a character
-        character = chr(ascii_value)
+    decoded_text = ""
+    current_code = ""
 
-        text += character
+    for bit in binary_data:
+        current_code += bit
 
-    return text
+        if current_code in reverse_codes:
+            decoded_text += reverse_codes[current_code]
+            current_code = ""
 
+    return decoded_text
 
-# Test the decoder
-binary = "0100100001000101010011000100110001001111"
-
-result = binary_to_text(binary)
-
-print("Binary:", binary)
-print("Decoded text:", result)
+    
